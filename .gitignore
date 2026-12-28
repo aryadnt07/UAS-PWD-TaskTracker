@@ -1,0 +1,11 @@
+# Abaikan folder panduan tahapan lokal agar tidak ikut ter-push ke GitHub
+_tahapan/
+
+# File sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor lokal
+.vscode/
+.idea/
