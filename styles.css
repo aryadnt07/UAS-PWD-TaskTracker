@@ -1,0 +1,272 @@
+/*
+  Tenggat — Stylesheet Dasar Split-Pane
+  Palet netral dengan satu aksen biru kobalt (#1a4be0) & tipografi Instrument Sans.
+*/
+
+:root {
+  --bg: #ffffff;
+  --rail-bg: #f7f7f8;
+  --surface: #f1f2f4;
+  --hover-row: #f9f9fb;
+  --ink: #111113;
+  --ink-soft: #3a3a40;
+  --muted: #66666f;
+  --accent: #1a4be0;
+  --accent-ink: #ffffff;
+
+  --line: rgba(17, 17, 19, 0.08);
+  --line-strong: rgba(17, 17, 19, 0.14);
+
+  --prio-high: #c92a2a;
+  --prio-med: #b86600;
+  --prio-low: #236e4b;
+
+  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --bar-h: 56px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: -9999px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  font-weight: 500;
+}
+.skip-link:focus { left: 16px; }
+
+/* App Shell Split-Pane */
+.app-shell {
+  display: grid;
+  grid-template-columns: 416px minmax(0, 1fr);
+  min-height: 100svh;
+}
+
+@media (min-width: 1024px) and (min-height: 620px) {
+  html, body, .app-shell, .rail, .canvas {
+    height: 100svh;
+    overflow: hidden;
+  }
+  .canvas-scroll {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+}
+
+/* Panel Kiri (Form Tetap) */
+.rail {
+  display: flex;
+  flex-direction: column;
+  background: var(--rail-bg);
+  border-right: 1px solid var(--line-strong);
+  min-width: 0;
+}
+
+.rail-header {
+  flex: none;
+  height: var(--bar-h);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+}
+
+.composer {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.composer-head { display: grid; gap: 3px; }
+.composer-head h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+.composer-sub { font-size: 13px; color: var(--muted); line-height: 1.45; }
+
+.task-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field { display: grid; gap: 5px; min-width: 0; }
+.field--full { grid-column: 1 / -1; }
+.field label { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+.req { color: var(--prio-high); }
+.opt { font-weight: 400; color: var(--muted); margin-left: 4px; }
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  font-size: 14px;
+  box-shadow: 0 1px 2px rgba(17, 17, 19, 0.03);
+  transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease);
+}
+
+.field textarea {
+  height: 78px;
+  min-height: 72px;
+  padding-block: 9px;
+  line-height: 1.45;
+  resize: none;
+}
+
+.field :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 0 3px rgba(26, 75, 224, 0.14);
+}
+
+.field-hint { font-size: 12px; color: var(--muted); }
+
+.select-wrap { position: relative; }
+.select-wrap select { appearance: none; padding-right: 30px; cursor: pointer; }
+.select-chevron {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 13px;
+  height: 13px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.form-actions { display: flex; gap: 8px; margin-top: 4px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-ico { width: 14px; height: 14px; }
+.btn-primary { flex: 1; background: var(--ink); color: var(--bg); }
+.btn-primary:hover { background: #27272c; }
+.btn-ghost { background: var(--bg); color: var(--ink-soft); border-color: var(--line-strong); }
+.btn-ghost:hover { background: var(--surface); color: var(--ink); }
+
+/* Panel Kanan (Daftar Tugas) */
+.canvas { display: flex; flex-direction: column; min-width: 0; }
+.canvas-bar {
+  flex: none;
+  height: var(--bar-h);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.canvas-bar h1 { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; }
+.canvas-inner { width: 100%; padding: 24px 32px 48px; display: grid; gap: 24px; }
+
+.task-group { display: grid; gap: 4px; }
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.group-header h2 { font-size: 13px; font-weight: 600; }
+.group-count { font-size: 12px; color: var(--muted); }
+
+.task-rows { display: grid; }
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.task-row:hover { background: var(--hover-row); }
+
+.task-row__body { display: grid; gap: 3px; min-width: 0; }
+.task-row__title { font-size: 15px; font-weight: 500; line-height: 1.4; }
+.task-row__detail { font-size: 14px; color: var(--muted); max-width: 58ch; }
+.task-row__meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: none; }
+.due-badge { font-size: 14px; font-weight: 500; white-space: nowrap; }
+.due-badge--today { color: var(--accent); }
+.due-badge--soon { color: var(--ink); }
+.due-badge--normal { color: var(--ink-soft); }
+.due-date { font-size: 14px; color: var(--muted); white-space: nowrap; }
+
+@media (max-width: 1023px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+  .rail { border-right: 0; border-bottom: 1px solid var(--line-strong); }
+}
