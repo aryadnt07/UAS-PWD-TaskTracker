@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'koneksi.php';
+require 'php/koneksi.php';
 
 // Ambil pesan flash (sukses/error) lalu hapus supaya hanya muncul sekali
 $flash_error  = $_SESSION['flash_error'] ?? '';
@@ -98,7 +98,7 @@ function tampil_tugas($row, $tab_asal, $nama_bulan) {
     ?>
     <article class="<?= $row_kelas ?>">
       <div class="task-row__main">
-        <form class="inline-form" action="proses_tugas.php" method="POST">
+        <form class="inline-form" action="php/proses_tugas.php" method="POST">
           <input type="hidden" name="aksi" value="ubah_status">
           <input type="hidden" name="id" value="<?= $id ?>">
           <input type="hidden" name="status_baru" value="<?= $status_baru ?>">
@@ -140,7 +140,7 @@ function tampil_tugas($row, $tab_asal, $nama_bulan) {
           <time class="due-date mono" datetime="<?= $deadline ?>"><?= $tgl_teks ?></time>
         </div>
 
-        <form class="inline-form form-hapus" action="proses_tugas.php" method="POST">
+        <form class="inline-form form-hapus" action="php/proses_tugas.php" method="POST">
           <input type="hidden" name="aksi" value="hapus">
           <input type="hidden" name="id" value="<?= $id ?>">
           <input type="hidden" name="tab" value="<?= $tab_asal ?>">
@@ -170,8 +170,8 @@ function tampil_tugas($row, $tab_asal, $nama_bulan) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#daftar-tugas">Lewati ke daftar tugas</a>
@@ -208,7 +208,7 @@ function tampil_tugas($row, $tab_asal, $nama_bulan) {
           <div class="alert alert--success" role="status"><?= htmlspecialchars($flash_sukses, ENT_QUOTES, 'UTF-8') ?></div>
         <?php endif; ?>
 
-        <form id="form-tugas" class="task-form" action="proses_tugas.php" method="POST" novalidate>
+        <form id="form-tugas" class="task-form" action="php/proses_tugas.php" method="POST" novalidate>
           <input type="hidden" name="aksi" value="tambah">
 
           <div class="field field--full">
@@ -343,19 +343,13 @@ function tampil_tugas($row, $tab_asal, $nama_bulan) {
             </div>
           </div>
 
-          <!-- Baris tab status + indikator urutan di pojok kanan -->
+          <!-- Baris tab status -->
           <div class="tabs-toolbar">
             <nav class="canvas-tabs" aria-label="Filter status tugas">
               <label class="canvas-tab" for="tab-aktif">Aktif</label>
               <label class="canvas-tab" for="tab-terlewat">Terlewat</label>
               <label class="canvas-tab" for="tab-selesai">Selesai</label>
             </nav>
-            <span class="sort-pill">
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M2.5 4.5h11M4.5 8h7M6.5 11.5h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-              </svg>
-              Urut: Deadline terdekat
-            </span>
           </div>
 
           <!-- TAB 1: AKTIF -->

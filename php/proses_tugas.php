@@ -68,7 +68,7 @@ if ($aksi === 'tambah') {
             'prioritas'    => $prioritas,
             'deadline'     => $deadline,
         ];
-        header('Location: index.php');
+        header('Location: ../index.php');
         exit;
     }
 
@@ -81,7 +81,7 @@ if ($aksi === 'tambah') {
     mysqli_stmt_close($stmt);
 
     $_SESSION['flash_sukses'] = 'Tugas berhasil ditambahkan.';
-    header('Location: index.php?tab=aktif');
+    header('Location: ../index.php?tab=aktif');
     exit;
 }
 
@@ -103,7 +103,7 @@ if ($aksi === 'ubah_status') {
             : 'Tugas dikembalikan ke daftar aktif.';
     }
 
-    header('Location: index.php?tab=' . $tab_asal);
+    header('Location: ../index.php?tab=' . $tab_asal);
     exit;
 }
 
@@ -122,10 +122,10 @@ if ($aksi === 'hapus') {
         $_SESSION['flash_sukses'] = 'Tugas berhasil dihapus.';
     }
 
-    header('Location: index.php?tab=' . $tab_asal);
+    header('Location: ../index.php?tab=' . $tab_asal);
     exit;
 }
 
 // Jika aksi tidak dikenali
-header('Location: index.php');
+header('Location: ../index.php');
 exit;
