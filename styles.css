@@ -988,4 +988,139 @@ textarea {
     margin-right: 8px;
     color: var(--line-strong);
   }
+
+  .task-row__right {
+    justify-content: space-between;
+  }
+
+  .btn-del {
+    opacity: 0.7;
+  }
+}
+
+/* ---------------------------------------------------------------- Tambahan Integrasi PHP & JS */
+.inline-form {
+  display: inline-flex;
+  margin: 0;
+}
+
+.alert {
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  line-height: 1.4;
+  border: 1px solid transparent;
+}
+
+.alert--error {
+  background: #fff5f5;
+  border-color: rgba(201, 42, 42, 0.25);
+  color: var(--prio-high);
+}
+
+.alert--success {
+  background: #f2fbf6;
+  border-color: rgba(35, 110, 75, 0.24);
+  color: var(--prio-low);
+}
+
+.field-preview {
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 0;
+  line-height: 1.35;
+}
+.field-preview:empty {
+  display: none;
+}
+.field-preview.is-today {
+  color: var(--accent);
+  font-weight: 500;
+}
+.field-preview.is-warn {
+  color: var(--prio-high);
+  font-weight: 500;
+}
+
+.form-error {
+  font-size: 13px;
+  color: var(--prio-high);
+  line-height: 1.4;
+}
+
+/* Tombol centang selesai versi <button> agar bekerja baik dengan maupun tanpa JS */
+button.done-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+button.done-toggle.is-checked .done-toggle__box {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+button.done-toggle.is-checked .done-toggle__box svg {
+  transform: scale(1);
+}
+
+.task-row.is-done .task-row__title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.task-row.is-done .task-row__detail,
+.task-row.is-done .due-badge,
+.task-row.is-done .due-date,
+.task-row.is-done .prio-icon {
+  opacity: 0.45;
+}
+
+.task-row__right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.btn-del {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0.4;
+  transition: opacity 140ms var(--ease), color 140ms var(--ease), background-color 140ms var(--ease);
+}
+
+.btn-del svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .task-row:hover .btn-del,
+  .btn-del:focus-visible {
+    opacity: 1;
+  }
+
+  .btn-del:hover {
+    color: var(--prio-high);
+    background: rgba(201, 42, 42, 0.08);
+  }
+}
+
+.empty-state {
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-lg);
 }
